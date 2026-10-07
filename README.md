@@ -1,54 +1,126 @@
-# Barca – Client-Server Java Project
+# Barca - Java Client-Server Board Game
 
-## Overview
-This is my first major Java project, developed as part of my Software Engineering diploma. 
-It implements a client-server board game with multithreaded server logic and a Swing GUI.
-Some code sections contain repeated blocks, which was a learning experience at the time.
-The focus was on understanding network communication, threading, and GUI design, rather than perfect code structure.
+Barca is a Java board game project developed as part of my Software Engineering studies.
 
-## Academic Context
-- Program: Software Engineering Diploma
-- Language: Java
-- Architecture: Client–Server
-- Communication: TCP Sockets
-- Concurrency: Java Threads
+The project began as a local implementation focused on learning Java, object-oriented programming, game logic, and GUI development. It was later extended into a client-server system to practice networking, concurrency, and modular design.
 
-## Project Description
-The system allows multiple clients to connect to a server simultaneously.
-Each client is handled in a separate thread, enabling concurrent communication
-and proper handling of client connections and disconnections.
+## Project Evolution
 
-The game implements basic board logic, piece movement, and turn management.
-It demonstrates a client-server architecture suitable for learning networking and GUI design.
+The project was developed in stages:
 
-## Key Concepts Implemented
-- TCP socket communication
-- Socket abstraction layer
-- Multithreaded server design
-- Client connection management
-- Handling unexpected client disconnects
-- Swing GUI implementation for the board and game interactions
+1. Local board game with the game rules, movement logic, and a Swing interface.
+2. Separation of game logic, user interface, and communication responsibilities.
+3. TCP client-server communication.
+4. Support for multiple connected clients and concurrent game sessions.
+5. Network players and AI-controlled opponents.
 
-## Running the Project
-1. Start the **server** application.
-2. Run one or more **client** applications in separate processes.
-3. The clients will connect to the server and allow multiple players to interact concurrently.
+The main learning goal was to extend the game with networking without rewriting the core game logic.
 
-> Note: UI icons were removed due to unknown licensing.
+## Architecture
 
-## Known Limitations
-- Minor bugs may occur under certain conditions
-- Basic input validation
-- Limited error handling
-- Academic-level implementation (focus on learning objectives, not production readiness)
+The repository contains two Java applications.
+
+### BarcaServer
+
+The server is responsible for:
+
+- Accepting TCP client connections
+- Managing connected players
+- Creating and managing game sessions
+- Handling clients concurrently using threads
+- Supporting network-player and AI-player games
+- Handling client disconnects
+
+### BarcaClient
+
+The client is responsible for:
+
+- Connecting to the server over TCP
+- Sending and receiving game messages
+- Displaying the board with Java Swing
+- Handling player interaction
+- Updating the interface according to game state received from the server
+
+## Technical Highlights
+
+- Java
+- TCP/IP sockets
+- Client-server architecture
+- Multithreading
+- Object-oriented programming
+- Java Swing
+- Game-state management
+- AI opponent
+- Reusable socket communication layer
+- Client disconnect handling
+
+## Project Structure
+
+```text
+Barca/
+├── BarcaClient/
+│   ├── src/
+│   │   ├── final_ver/
+│   │   └── assets/
+│   ├── build.xml
+│   └── manifest.mf
+├── BarcaServer/
+│   ├── src/
+│   │   └── final_ver/
+│   ├── build.xml
+│   └── manifest.mf
+└── docs/
+    └── Project_Report_HE.pdf
+```
+
+## Building
+
+The original project uses Apache Ant.
+
+Build the server:
+
+```bash
+cd BarcaServer
+ant clean jar
+```
+
+Build the client:
+
+```bash
+cd BarcaClient
+ant clean jar
+```
+
+The generated JAR files are placed in each project's `dist` directory.
+
+## Running
+
+Start the server first from the repository root:
+
+```bash
+java -jar BarcaServer/dist/BarcaServer.jar
+```
+
+Then start one or more clients:
+
+```bash
+java -jar BarcaClient/dist/BarcaClient.jar
+```
+
+The client asks for the server address in `IP:PORT` format and then allows the player to choose between an AI opponent and a network player.
 
 ## Documentation
-The full academic project report (in Hebrew) is available here:
-📄 `docs/Project_Report_HE.pdf`
 
-## Assets & Licensing
-- The original UI icons were removed due to unknown licensing.
-- The focus of this repository is on the application logic and structure.
+The original academic project report is available in Hebrew:
 
-## License
-This project is provided for educational purposes.
+[`docs/Project_Report_HE.pdf`](docs/Project_Report_HE.pdf)
+
+## Assets
+
+The public repository uses replacement game artwork created specifically for this version of the project.
+
+The original artwork was not republished as standalone assets because its original licensing information was unavailable.
+
+## Background
+
+This is an academic project from my Software Engineering studies and one of my earlier larger Java projects. The implementation is intentionally preserved close to the original code so the repository reflects the architecture and development approach I used at the time.
