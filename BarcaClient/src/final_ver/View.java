@@ -18,7 +18,11 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
-
+/**
+ * Type-Class that define View objects for...
+ * 
+ * @author מיכאל | 24/01/2022
+ */
 public class View
 {
     //קבועים
@@ -34,7 +38,6 @@ public class View
     private JLabel labDown;
     private ImageIcon icon_White_Elaphent, icon_White_Lion, icon_White_Mouse;
     private ImageIcon icon_Black_Elaphent, icon_Black_Lion, icon_Black_Mouse;
-
     private ImageIcon icon_Water_Hales;
     
     // פעולות
@@ -44,13 +47,13 @@ public class View
         labDown = new JLabel();
         
         // load assets...
-        // icon_White_Elaphent = loadImage("/assets/whiteelaphent.png");
-        // icon_White_Lion = loadImage("/assets/whitelion.png");
-        // icon_White_Mouse = loadImage("/assets/whitemouse.png");
-        // icon_Black_Elaphent = loadImage("/assets/blackelaphent.png");
-        // icon_Black_Lion = loadImage("/assets/blacklion.png");
-        // icon_Black_Mouse = loadImage("/assets/blackmouse.png");
-        // icon_Water_Hales = loadImage("/assets/waterholes.png");
+        icon_White_Elaphent = loadImage("/assets/whiteelaphent.png");
+        icon_White_Lion = loadImage("/assets/whitelion.png");
+        icon_White_Mouse = loadImage("/assets/whitemouse.png");
+        icon_Black_Elaphent = loadImage("/assets/blackelaphent.png");
+        icon_Black_Lion = loadImage("/assets/blacklion.png");
+        icon_Black_Mouse = loadImage("/assets/blackmouse.png");
+        icon_Water_Hales = loadImage("/assets/waterholes.png");
     }
     
     //שואלת מול איזה שחקן אתה רוצה לשחק
@@ -147,6 +150,7 @@ public class View
         win.add(pnlCenter, BorderLayout.CENTER);
     }
     
+    
     //מקים ממשק גרפי לפי לוח לוגי שקיבל
     private void setup(char[][] board)
     {
@@ -160,31 +164,31 @@ public class View
                     case(' '):buttonOfBoarad[row][col].setIcon(null);
                               break;
                     case('E'):buttonOfBoarad[row][col].setText("");
-                            //   buttonOfBoarad[row][col].setIcon(icon_White_Elaphent);
-                            // buttonOfBoarad[row][col].setDisabledIcon(icon_White_Elaphent);
+                              buttonOfBoarad[row][col].setIcon(icon_White_Elaphent);
+                              buttonOfBoarad[row][col].setDisabledIcon(icon_White_Elaphent);
                               buttonOfBoarad[row][col].setEnabled(true);
                               break;
                     case('e'):buttonOfBoarad[row][col].setText("");
-                            //   buttonOfBoarad[row][col].setIcon(icon_Black_Elaphent);
-                            // buttonOfBoarad[row][col].setDisabledIcon(icon_Black_Elaphent);
+                              buttonOfBoarad[row][col].setIcon(icon_Black_Elaphent);
+                              buttonOfBoarad[row][col].setDisabledIcon(icon_Black_Elaphent);
                               break;
                     case('M'):buttonOfBoarad[row][col].setText("");
-                            //   buttonOfBoarad[row][col].setIcon(icon_White_Mouse);
-                            //   buttonOfBoarad[row][col].setDisabledIcon(icon_White_Mouse);
+                              buttonOfBoarad[row][col].setIcon(icon_White_Mouse);
+                              buttonOfBoarad[row][col].setDisabledIcon(icon_White_Mouse);
                               buttonOfBoarad[row][col].setEnabled(true);
                               break;
                     case('m'):buttonOfBoarad[row][col].setText("");
-                            //   buttonOfBoarad[row][col].setIcon(icon_Black_Mouse);
-                            //   buttonOfBoarad[row][col].setDisabledIcon(icon_Black_Mouse);
+                              buttonOfBoarad[row][col].setIcon(icon_Black_Mouse);
+                              buttonOfBoarad[row][col].setDisabledIcon(icon_Black_Mouse);
                               break;
                     case('L'):buttonOfBoarad[row][col].setText("");
-                            //   buttonOfBoarad[row][col].setIcon(icon_White_Lion);
-                            //   buttonOfBoarad[row][col].setDisabledIcon(icon_White_Lion);
+                              buttonOfBoarad[row][col].setIcon(icon_White_Lion);
+                              buttonOfBoarad[row][col].setDisabledIcon(icon_White_Lion);
                               buttonOfBoarad[row][col].setEnabled(true);
                               break;
                     case('l'):buttonOfBoarad[row][col].setText("");
-                            //   buttonOfBoarad[row][col].setIcon(icon_Black_Lion);
-                            //   buttonOfBoarad[row][col].setDisabledIcon(icon_Black_Lion);
+                              buttonOfBoarad[row][col].setIcon(icon_Black_Lion);
+                              buttonOfBoarad[row][col].setDisabledIcon(icon_Black_Lion);
                               break;
                 }
                 if(row%2== 0 && col%2 == 0 || row%2!= 0 && col%2 != 0)
@@ -264,8 +268,8 @@ public class View
     {
         buttonOfBoarad[row][col].setText("");
         buttonOfBoarad[row][col].setBackground(color);
-        // buttonOfBoarad[row][col].setIcon(img);
-        // buttonOfBoarad[row][col].setDisabledIcon(img);
+        buttonOfBoarad[row][col].setIcon(img);
+        buttonOfBoarad[row][col].setDisabledIcon(img);
     }
     
     //חלון שמראה תוצאת נצחון
